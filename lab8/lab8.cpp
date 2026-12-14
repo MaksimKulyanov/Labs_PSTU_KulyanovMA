@@ -120,12 +120,8 @@ bool pechatat_fayl(const char* imya_fayla)
 
 bool zamenit_fayl(const char* imya_fayla, const char* vremennyy_fayl)
 {
-    if (remove(imya_fayla) != 0)
-    {
-        remove(vremennyy_fayl);
-        return false;
-    }
-
+    // В Linux rename заменяет существующий файл атомарно.
+    // Не удаляем исходный файл заранее: при ошибке он сохранится.
     if (rename(vremennyy_fayl, imya_fayla) != 0)
     {
         remove(vremennyy_fayl);
